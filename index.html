@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>NitroAds — Análise Completa Jun/2026</title>
+<style>
+  :root {
+    --brand:#1A3A5C; --accent:#C0392B; --light:#EBF2FA; --warn:#FFF8E1;
+    --ok:#E8F5E9; --gray:#F5F5F5; --dark:#1A1A2E; --orange:#E65100;
+    --green:#2E7D32; --teal:#00695C; --white:#FFFFFF;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Calibri,'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--dark); background:#f0f2f5; }
+  .page { max-width:1100px; margin:0 auto; background:white; padding:40px 48px 60px; }
+
+  /* COVER */
+  .cover { text-align:center; padding:60px 0 48px; border-bottom:3px solid var(--accent); margin-bottom:36px; }
+  .cover h1 { font-size:40px; color:var(--brand); margin-bottom:6px; }
+  .cover .div { color:var(--accent); font-size:20px; margin:10px 0; }
+  .cover h2 { font-size:20px; color:var(--brand); font-weight:600; margin-bottom:6px; }
+  .cover .sub { color:#555; font-size:13px; margin-bottom:3px; }
+  .cover .meta { color:#888; font-size:11px; margin-top:16px; }
+
+  /* SEC HEADER */
+  .sec-hdr { display:flex; align-items:baseline; gap:8px; margin:36px 0 14px; border-bottom:2px solid var(--brand); padding-bottom:6px; }
+  .sec-hdr .num { font-size:20px; font-weight:700; color:var(--accent); }
+  .sec-hdr .ttl { font-size:20px; font-weight:700; color:var(--brand); }
+
+  h3 { font-size:14px; color:var(--brand); margin:18px 0 7px; }
+  h3.teal { color:var(--teal); }
+  h3.accent { color:var(--accent); }
+  p { margin-bottom:8px; font-size:13px; line-height:1.5; }
+
+  /* KPI */
+  .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:12px 0; }
+  .kpi { padding:16px 12px; text-align:center; color:white; }
+  .kpi .val { font-size:26px; font-weight:700; display:block; }
+  .kpi .lbl { font-size:11px; opacity:.9; margin-top:3px; display:block; line-height:1.3; }
+  .kpi-row .kpi:nth-child(1){ background:var(--brand); }
+  .kpi-row .kpi:nth-child(2){ background:var(--accent); }
+  .kpi-row .kpi:nth-child(3){ background:#1565C0; }
+  .kpi-row .kpi:nth-child(4){ background:var(--green); }
+  .kpi-row-b .kpi:nth-child(1){ background:#6A1B9A; }
+  .kpi-row-b .kpi:nth-child(2){ background:var(--accent); }
+  .kpi-row-b .kpi:nth-child(3){ background:var(--teal); }
+  .kpi-row-b .kpi:nth-child(4){ background:var(--orange); }
+
+  /* TABLES */
+  table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:12.5px; }
+  th { background:var(--brand); color:white; padding:8px 10px; text-align:left; font-weight:600; font-size:12px; }
+  td { padding:7px 10px; border:1px solid #ccc; vertical-align:top; }
+  tr:nth-child(odd) td { background:white; }
+  tr:nth-child(even) td { background:var(--gray); }
+  td.up { background:#FFEBEE !important; color:var(--accent); font-weight:600; }
+  td.dn { background:#E8F5E9 !important; color:var(--green); font-weight:600; }
+  td.na { background:var(--gray) !important; color:#999; }
+  .info-table td { padding:7px 12px; border:1px solid #ccc; }
+  .info-table td:first-child { background:var(--light); color:var(--brand); font-weight:700; width:22%; }
+  .info-table tr:nth-child(even) td:first-child { background:#E4EEF8; }
+  .info-table tr:nth-child(even) td:last-child { background:#FAFAFA; }
+
+  /* PERCEPÇÃO DO LEAD TABLE */
+  .perc-table th { background:var(--brand); }
+  .perc-table td { vertical-align:middle; }
+  .perc-badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap; }
+  .perc-perdido { background:#FDECEA; color:var(--accent); }
+  .perc-aberto  { background:var(--warn); color:var(--orange); }
+  .perc-tag { display:inline-block; padding:3px 9px; border-radius:10px; background:var(--light); color:var(--brand); font-size:11px; font-weight:600; margin-right:4px; }
+  .perc-tag.red { background:#FDECEA; color:var(--accent); }
+  .perc-tag.orange { background:#FFF3E0; color:var(--orange); }
+  .perc-tag.green { background:var(--ok); color:var(--green); }
+
+  /* LEAD CARD */
+  .lead-card { border:2px solid var(--brand); margin:16px 0 12px; overflow:hidden; }
+  .lead-card .top { display:grid; grid-template-columns:1fr 150px 120px 130px; }
+  .lead-card .top .nb { background:var(--brand); padding:14px 16px; }
+  .lead-card .top .nb .name { font-size:17px; font-weight:700; color:white; }
+  .lead-card .top .nb .resp { font-size:11px; color:#AACCEE; margin-top:4px; }
+  .lead-card .top .badge { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  .lead-card .top .sb { display:flex; flex-direction:column; align-items:center; justify-content:center; background:#F0F6FC; padding:8px; }
+  .lead-card .top .sb .big { font-size:16px; font-weight:700; color:var(--brand); }
+  .lead-card .top .sb .lbl { font-size:10px; color:#666; margin-top:2px; }
+  .lead-card .bottom { display:grid; grid-template-columns:3fr 1fr; border-top:1px solid var(--brand); }
+  .lead-card .bottom .bl { padding:9px 16px; background:#FAF8F8; border-right:1px solid #ddd; font-size:12.5px; }
+  .lead-card .bottom .br { padding:9px 12px; background:#F0F4FA; font-size:12.5px; }
+  .lbl-bold { font-weight:700; }
+  .badge-p { background:#FDECEA; color:var(--accent); }
+  .badge-a { background:var(--warn); color:var(--orange); }
+
+  /* ALERT */
+  .alert { display:flex; margin:10px 0 14px; overflow:hidden; font-size:12.5px; }
+  .alert .bar { width:6px; flex-shrink:0; }
+  .alert .body { flex:1; padding:10px 14px; }
+  .alert .body .title { font-weight:700; font-size:13px; margin-bottom:5px; }
+  .alert ul { padding-left:18px; }
+  .alert ul li { margin-bottom:3px; line-height:1.4; }
+  .alert-w .bar{background:var(--accent);} .alert-w .body{background:var(--warn);} .alert-w .title{color:var(--accent);}
+  .alert-i .bar{background:var(--brand);} .alert-i .body{background:var(--light);} .alert-i .title{color:var(--brand);}
+  .alert-o .bar{background:var(--orange);} .alert-o .body{background:#FFF3E0;} .alert-o .title{color:var(--orange);}
+  .alert-g .bar{background:var(--green);} .alert-g .body{background:var(--ok);} .alert-g .title{color:var(--green);}
+
+  /* VS BOX */
+  .vs-box { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--accent); margin:10px 0 14px; }
+  .vs-box .side { padding:18px; text-align:center; }
+  .vs-box .vt { font-size:13px; font-weight:700; margin-bottom:6px; }
+  .vs-box .vv { font-size:30px; font-weight:700; margin:3px 0; }
+  .vs-box .vs { font-size:12px; color:var(--dark); margin:3px 0; }
+  .vs-box .vtot { font-size:15px; font-weight:700; margin-top:6px; }
+  .vs-box .ls { background:#FDECEA; border-right:2px solid var(--accent); }
+  .vs-box .ls .vt,.vs-box .ls .vv,.vs-box .ls .vtot { color:var(--accent); }
+  .vs-box .rs { background:#EBF2FA; }
+  .vs-box .rs .vt,.vs-box .rs .vv,.vs-box .rs .vtot { color:var(--brand); }
+
+  .blt { display:flex; gap:8px; margin:4px 0; font-size:12.5px; }
+  .blt .d { flex-shrink:0; }
+  .pb { page-break-after:always; margin-bottom:36px; border-bottom:1px solid #eee; padding-bottom:16px; }
+
+  @media print {
+    body{background:white;} .page{padding:20px 24px; max-width:none;}
+    .kpi-row,.kpi-row-b{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<div class="cover">
+  <h1>AUTOFORCE</h1>
+  <div class="div">────────────────────────────</div>
+  <h2>NitroAds — Análise Completa: Reuniões, Perdas e Propostas</h2>
+  <p class="sub">Abril a 22 de Junho de 2026 &nbsp;|&nbsp; NitroAds — Produto de Tráfego Pago</p>
+  <p class="sub">Funis: Upsell &amp; Novo Cliente &nbsp;|&nbsp; Responsáveis: Aline Dantas &amp; Rodrigo Fidelis</p>
+  <p class="meta">Elaborado por: Aline Dantas &nbsp;|&nbsp; 23/06/2026 &nbsp;|&nbsp; Confidencial — AutoForce Interno</p>
+</div>
+
+<!-- 1. VISÃO GERAL -->
+<div class="sec-hdr"><span class="num">1.</span><span class="ttl">Visão Geral do Período</span></div>
+<div class="kpi-row">
+  <div class="kpi"><span class="val">17</span><span class="lbl">Reuniões Realizadas</span></div>
+  <div class="kpi"><span class="val">19</span><span class="lbl">Perdas NitroAds</span></div>
+  <div class="kpi"><span class="val">R$37.097</span><span class="lbl">MRR Potencial Perdido</span></div>
+  <div class="kpi"><span class="val">4</span><span class="lbl">Leads Em Aberto</span></div>
+</div>
+<div class="kpi-row kpi-row-b" style="margin-bottom:20px">
+  <div class="kpi"><span class="val">71%</span><span class="lbl">Premium vs Syonet (VEGA)</span></div>
+  <div class="kpi"><span class="val">R$8.450</span><span class="lbl">Maior MRR Perdido (Mevos)</span></div>
+  <div class="kpi"><span class="val">R$11.798</span><span class="lbl">MRR em Propostas Abertas</span></div>
+  <div class="kpi"><span class="val">12,1%</span><span class="lbl">Meta MRR Jun/26</span></div>
+</div>
+
+<h3>Motivos de Perda — Visão do Time Comercial (todos os 19 leads)</h3>
+<table>
+  <tr><th style="width:50%">Motivo</th><th>Qtde</th><th>% Total</th><th>Funil</th></tr>
+  <tr><td><strong>⚠️ Não houve reunião</strong> — causa raiz real (confirmado)</td><td><strong>9</strong></td><td><strong>47%</strong></td><td>Ambos</td></tr>
+  <tr><td>Sem FIT de produto (agência/time interno)</td><td>2</td><td>11%</td><td>Novo Cliente</td></tr>
+  <tr><td>Decisor ausente na reunião</td><td>3</td><td>16%</td><td>Ambos</td></tr>
+  <tr><td>Restrição contratual (DDM / já contratou)</td><td>2</td><td>11%</td><td>Novo Cliente</td></tr>
+  <tr><td>Fechou com concorrente (preço)</td><td>2</td><td>11%</td><td>Novo Cliente</td></tr>
+  <tr><td>Estratégia Futura / Postergamento</td><td>3</td><td>16%</td><td>Ambos</td></tr>
+</table>
+<div class="alert alert-w">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">47% das perdas NitroAds aconteceram sem que uma reunião de descoberta fosse realizada (9 de 19 leads)</div>
+    <ul>
+      <li>Sem reunião = sem diagnóstico = sem percepção de valor. Esses 9 leads foram perdidos sem apresentação do produto ao decisor.</li>
+      <li>O motivo registrado no CRM (momento inoportuno, desistência, etc.) é percepção do SDR — não reflete a visão real do lead.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PIZZA -->
+<div style="display:flex;align-items:center;gap:36px;margin:20px 0;padding:20px 24px;background:#F8F9FB;border:1px solid #ddd;">
+  <div style="position:relative;width:200px;height:200px;flex-shrink:0;">
+    <div style="width:200px;height:200px;border-radius:50%;background:conic-gradient(
+      #E65100   0%     17.4%,
+      #C0392B   17.4%  56.5%,
+      #1A3A5C   56.5%  65.2%,
+      #6A1B9A   65.2%  73.9%,
+      #00695C   73.9%  82.6%,
+      #1565C0   82.6%  91.3%,
+      #E67E22   91.3%  95.6%,
+      #558B2F   95.6%  100%
+    );"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:50%;background:#F8F9FB;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+      <span style="font-size:20px;font-weight:700;color:#1A3A5C;">23</span>
+      <span style="font-size:10px;color:#888;">leads</span>
+    </div>
+  </div>
+  <div style="flex:1;">
+    <div style="font-size:13px;font-weight:700;color:#1A3A5C;margin-bottom:12px;border-bottom:1px solid #ddd;padding-bottom:8px;">Distribuição de Oportunidades — Abr a Jun/26</div>
+
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px;">
+      <span style="width:14px;height:14px;background:#E65100;border-radius:2px;flex-shrink:0;"></span>
+      <span style="font-size:12px;"><strong style="color:#E65100">Em Aberto</strong> — 4 leads (17%)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;">
+      <span style="width:14px;height:14px;background:#C0392B;border-radius:2px;flex-shrink:0;"></span>
+      <span style="font-size:12px;"><strong style="color:#C0392B">Não houve reunião</strong> — 9 leads (39%)</span>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;border-top:1px solid #ddd;padding-top:8px;">Motivos de perda — 10 leads (43%)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#1A3A5C;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Sem FIT — 2 (9%)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#6A1B9A;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Decisor ausente — 2 (9%)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#00695C;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Timing / Já contratou — 2 (9%)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#1565C0;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Estratégia futura — 2 (9%)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#E67E22;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Fechou c/ concorrente — 1 (4%)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;background:#558B2F;border-radius:2px;flex-shrink:0;"></span>
+        <span style="font-size:11.5px;">Restrição contratual — 1 (4%)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pb"></div>
+
+<!-- 2. PERCEPÇÃO DO LEAD -->
+<div class="sec-hdr"><span class="num">2.</span><span class="ttl">Percepção do Lead — Visão Objetiva</span></div>
+<p>Como o lead enxergou a situação — independente do motivo registrado internamente. Esta leitura orienta o approach de recontato.</p>
+
+<h3>Leads Perdidos — NitroAds</h3>
+<table class="perc-table">
+  <tr>
+    <th style="width:18%">Lead</th>
+    <th style="width:28%">Percepção do Lead</th>
+    <th style="width:32%">Causa raiz percebida</th>
+    <th style="width:22%">Tags</th>
+  </tr>
+  <tr>
+    <td><strong>Grupo VEGA</strong></td>
+    <td>Preço alto — concorrente entregou o mesmo por menos</td>
+    <td>Syonet cobrou R$3.500/mês vs nossa proposta de R$6.000 (+71%). Sem diferencial percebido suficiente para justificar o premium.</td>
+    <td>
+      <span class="perc-tag red">Preço alto</span>
+      <span class="perc-tag red">Concorrente mais barato</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Honda Hit</strong></td>
+    <td>Sem FIT — agência 100% interna, sem espaço para terceiros</td>
+    <td>H House Marketing tem time próprio completo para tráfego, eventos, sites e vídeos. Não há espaço estrutural para agência externa.</td>
+    <td>
+      <span class="perc-tag red">Sem FIT</span>
+      <span class="perc-tag red">Agência 100% interna</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Prime</strong></td>
+    <td>Sem FIT — time interno cobre toda a operação de mídia</td>
+    <td>Giselle opera Meta e Google para 26 unidades. Diretoria entendeu que novos canais (TikTok, Bing) são desejáveis, mas não prioritários agora.</td>
+    <td>
+      <span class="perc-tag red">Sem FIT</span>
+      <span class="perc-tag orange">Baixa urgência</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Renault Vivant</strong></td>
+    <td>Decisor não participou — não formou opinião sobre o produto</td>
+    <td>Diego e Bruno (diretores) nunca foram incluídos no processo. Jonatas não tinha poder de decisão. Lead ficou travado antes de chegar a quem decide.</td>
+    <td>
+      <span class="perc-tag red">Decisor ausente</span>
+      <span class="perc-tag orange">Processo incompleto</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Tropical Fiat</strong></td>
+    <td>Gostou do produto, mas está preso contratualmente</td>
+    <td>Insatisfação real com a Accenture (agência atual). Porém, homologação DDM Fiat impede substituição sem risco de perder benefícios da montadora.</td>
+    <td>
+      <span class="perc-tag orange">Restrição contratual</span>
+      <span class="perc-tag green">Lead quente (futuro)</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Natal Autoshopping</strong></td>
+    <td>Já tomou decisão com outra agência antes de nos conhecer</td>
+    <td>Cristiane contratou a De Atlas antes da reunião com NitroAds. O processo de compra já havia encerrado quando entramos.</td>
+    <td>
+      <span class="perc-tag red">Timing</span>
+      <span class="perc-tag">Já contratou</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Duvel Iveco</strong></td>
+    <td>Saiu receptivo, mas sem urgência para mudar agora</td>
+    <td>Carmem Goulart (dona) gostou do modelo de performance. Agência atual é ruim (CPL R$68, 4 criativos). Porém sem pressão interna para decisão imediata.</td>
+    <td>
+      <span class="perc-tag orange">Baixa urgência</span>
+      <span class="perc-tag orange">Estratégia futura</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Amauto Kia</strong></td>
+    <td>Reunião excelente com Chico da Costa — muito aberto e receptivo. Aprovação travou na diretoria.</td>
+    <td>Chico da Costa (gerente) foi extremamente aberto e receptivo nas 2 reuniões (14/05 e 18/05). Levou a proposta a Ricardo, Ader e Anderson (diretoria) — retorno não veio. Champion engajado, mas sem poder de decisão.</td>
+    <td>
+      <span class="perc-tag red">Decisor ausente</span>
+      <span class="perc-tag orange">Interlocutor sem poder</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Classic Multimarcas</strong></td>
+    <td>Receptivo — reconheceu o problema mas postergou sem urgência</td>
+    <td>Mauro Vecchiatti (dono) saiu da reunião de 07/04 pedindo proposta nos modelos gestão e consultoria. Gestora atual a R$500/mês desincentivou troca. CRM registrou "momento inoportuno" — lead sem pressão interna para decidir.</td>
+    <td>
+      <span class="perc-tag orange">Baixa urgência</span>
+      <span class="perc-tag orange">Estratégia futura</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Sorana</strong></td>
+    <td>Satisfeito com solução recém-contratada — sem janela de entrada</td>
+    <td>Na reunião, o cliente informou que havia acabado de contratar outro fornecedor e estava satisfeito com o serviço. Sem insatisfação ou urgência. Upsell — cliente já existente da base.</td>
+    <td>
+      <span class="perc-tag red">Timing</span>
+      <span class="perc-tag red">Já contratou</span>
+    </td>
+  </tr>
+  <tr style="background:#F9F0F0">
+    <td colspan="4" style="padding:8px 10px; font-size:11px; font-weight:700; color:var(--accent); border:1px solid #ccc">
+      ⚠️ LEADS ABAIXO — NÃO HOUVE REUNIÃO (confirmado pelo time comercial — 9 leads). Percepção do lead desconhecida. Motivo raiz: ausência de contato qualificado.
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Dijon</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "cancelamento". MRR: R$2.500. Sem validação de dor.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Motomol Honda</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "desistência". MRR: R$3.497. Sem contato qualificado.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Redenção Geely</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "estratégia futura". Upsell. Sem reunião de descoberta.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Mevos</strong></td>
+    <td>Sem reunião — fechou com concorrente antes de ser abordado</td>
+    <td>Maior perda individual (R$8.450 MRR). Fechou com concorrente sem passar por reunião com a NitroAds. Fornecedor desconhecido.</td>
+    <td>
+      <span class="perc-tag red">Sem reunião</span>
+      <span class="perc-tag red">Concorrente ganhou</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>JPN Hyundai</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "não possui interesse". Sem validação — pode ser objeção de SDR contornável.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>NR Auto</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "estratégia futura". Sem reunião de descoberta. Novo cliente.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Destaque</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "momento inoportuno". Upsell. Sem contato qualificado.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Tropical Motos</strong></td>
+    <td>Sem reunião — não foi possível identificar a percepção</td>
+    <td>Registrado como "satisfeito com sistema atual". Upsell. Sem reunião de descoberta realizada.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+  <tr>
+    <td><strong>Soma Fiat</strong></td>
+    <td>Sem reunião — lead inválido</td>
+    <td>Registrado como "lead inválido". Sem qualificação ou reunião realizada.</td>
+    <td><span class="perc-tag red">Sem reunião</span></td>
+  </tr>
+</table>
+
+<h3>Leads Em Aberto — NitroAds</h3>
+<table class="perc-table">
+  <tr>
+    <th style="width:18%">Lead</th>
+    <th style="width:28%">Percepção do Lead</th>
+    <th style="width:32%">Situação atual</th>
+    <th style="width:22%">Tags</th>
+  </tr>
+  <tr>
+    <td><strong>Grupo Ottima</strong></td>
+    <td>Receptivo — problema claro, analisando proposta com diretoria</td>
+    <td>Estephane Lima (operacional) está alinhada. Ricardo (diretor) precisa dar retorno até 26/06. Alta chance de fechamento se follow-up for feito.</td>
+    <td>
+      <span class="perc-tag green">Alta receptividade</span>
+      <span class="perc-tag orange">Aguardando decisor</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Andreta</strong></td>
+    <td>Decisor não identificado — Léo é analista de mídia, sem poder de decisão</td>
+    <td>Sérgio (gestor único de 45 contas) entende a dor. Léo é analista de mídia — não é o decisor real. O decisor nunca participou do processo.</td>
+    <td>
+      <span class="perc-tag red">Decisor ausente</span>
+      <span class="perc-tag orange">Interlocutor sem poder</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Carmais</strong></td>
+    <td>Sem posição — não respondeu após receber a proposta</td>
+    <td>4 semanas sem retorno de Melissa e Talles. Pode indicar engavetamento interno ou perda silenciosa não registrada.</td>
+    <td>
+      <span class="perc-tag red">Sem retorno (4 sem.)</span>
+      <span class="perc-tag orange">Risco de perda</span>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Grupo Takai</strong></td>
+    <td>Decisor ausente — Mike é analista de mídia, sem poder de aprovação</td>
+    <td>Mike Martins (analista de mídia) está engajado tecnicamente. O decisor real nunca participou. Risco de aprovação travar na diretoria.</td>
+    <td>
+      <span class="perc-tag red">Decisor ausente</span>
+      <span class="perc-tag orange">Interlocutor sem poder</span>
+    </td>
+  </tr>
+</table>
+
+<div class="pb"></div>
+
+<!-- 3. COMPARATIVO PROPOSTA vs TABELA -->
+<div class="sec-hdr"><span class="num">3.</span><span class="ttl">Comparativo: Proposta Enviada vs. Tabela Padrão (Nexo I)</span></div>
+<p>▲ = acima do padrão &nbsp;|&nbsp; ▼ = abaixo do padrão &nbsp;|&nbsp; — = não aplicável (CUSTOM ou produto diferente)</p>
+<table>
+  <tr><th>Lead</th><th>PDVs</th><th>Invest/mês</th><th>Plano Ref.</th><th>Setup Tab.</th><th>Setup Prop.</th><th>Δ Setup</th><th>MRR Tab.</th><th>MRR Prop.</th><th>Δ MRR</th></tr>
+  <tr><td>Grupo Andreta</td><td>33</td><td>R$120k</td><td>CUSTOM</td><td>Personal.</td><td>R$7.000</td><td class="na">— CUSTOM</td><td>Personal.</td><td>R$2.900+R$70/vda</td><td class="na">— CUSTOM</td></tr>
+  <tr><td>Grupo VEGA</td><td>2 novas</td><td>R$12.500</td><td>TURBO 1-3</td><td>R$9.750</td><td>R$7.000</td><td class="dn">▼ -28%</td><td>R$6.500</td><td>R$6.000</td><td class="dn">▼ -8%</td></tr>
+  <tr><td>Grupo Prime</td><td>26</td><td>R$60k</td><td>MAX 15-20+</td><td>R$42.841</td><td>Sem setup</td><td class="dn">▼ -100%</td><td>R$28.561</td><td>R$4.000</td><td class="dn">▼ -86%</td></tr>
+  <tr><td>Grupo Carmais</td><td>~4-6</td><td>R$42k</td><td>TURBO 4-6</td><td>R$12.675</td><td>R$7.000</td><td class="dn">▼ -45%</td><td>R$8.450</td><td>R$4-7k</td><td class="dn">▼ -17 a -53%</td></tr>
+  <tr><td>Renault Vivant</td><td>1</td><td>~R$6k</td><td>PRO 1-3</td><td>R$3.750</td><td>N/D</td><td class="na">—</td><td>R$2.500</td><td>R$2.800</td><td class="up">▲ +12%</td></tr>
+  <tr><td>Grupo Ottima</td><td>1-2</td><td>R$6.900</td><td>PRO 1-3</td><td>R$3.750</td><td>R$7.000</td><td class="up">▲ +87%</td><td>R$2.500</td><td>R$4.500</td><td class="up">▲ +80%</td></tr>
+</table>
+<div class="alert alert-w">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">Insights</div>
+    <ul>
+      <li><strong>Grupo Prime:</strong> proposta -86% vs tabela MAX — era consultoria (produto diferente). Delta expressivo pode ter gerado percepção de baixo valor.</li>
+      <li><strong>Grupo Carmais:</strong> setup -45% e MRR até -53%. Pricing agressivo, mas 4 semanas sem retorno indica baixa urgência do lead.</li>
+      <li><strong>Grupo VEGA:</strong> dentro da tabela TURBO, porém 71% acima do Syonet — preço foi o fator decisivo.</li>
+      <li><strong>Grupo Ottima:</strong> único com setup e MRR acima do padrão PRO. Justificativa: integração Dealernet + onboarding customizado.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pb"></div>
+
+<!-- 4. EM ABERTO — CASO A CASO -->
+<div class="sec-hdr"><span class="num">4.</span><span class="ttl">Leads Em Aberto — Caso a Caso</span></div>
+
+<!-- OTTIMA -->
+<div class="lead-card">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Ottima</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-a">Em Aberto</div>
+    <div class="sb"><div class="big">1-2</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$6.900</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--orange)">PERCEPÇÃO DO LEAD: </span>Receptivo — problema claro, analisando com Ricardo (diretor)</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--brand)">PLANO: </span>PRO 1-3 PDVs</div>
+  </div>
+</div>
+<div class="alert alert-o">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">⚡ URGÊNCIA MÁXIMA — Retorno esperado até sexta 26/06</div>
+    <ul>
+      <li>Estephane Lima altamente engajada (operacional). Setup R$7.000 acima do PRO (+87%) — justificado por integração Dealernet.</li>
+      <li><strong>Ação:</strong> Aline enviar 1-pager de ROI para Estephane apresentar ao Ricardo antes de sexta.</li>
+    </ul>
+  </div>
+</div>
+<h3 class="teal">Perfil e Contexto</h3>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Concessionária Fiat (novos) + Seminovos | Varginha e Três Corações/MG</td></tr>
+  <tr><td>Decisor</td><td>Ricardo (Diretoria). Estephane Lima é a interlocutora operacional.</td></tr>
+  <tr><td>Dor principal</td><td>Investe R$6.900/mês sem rastrear nenhuma venda ao digital. R$2.500/mês de orçamento nem são gastos.</td></tr>
+  <tr><td>Proposta enviada</td><td><strong>Cenário A (Fixo):</strong> Setup R$7.000 + R$4.500/mês &nbsp;|&nbsp; <strong>Cenário B (Híbrido):</strong> Setup R$7.000 + R$2.900 + R$120/carro</td></tr>
+</table>
+
+<!-- ANDRETA -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Andreta</div><div class="resp">Resp.: Rodrigo Fidelis</div></div>
+    <div class="badge badge-a">Em Aberto</div>
+    <div class="sb"><div class="big">33</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$120k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--orange)">PERCEPÇÃO DO LEAD: </span>Decisor não identificado — Léo é analista de mídia, sem poder de decisão</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--brand)">PLANO: </span>CUSTOM</div>
+  </div>
+</div>
+<h3 class="teal">Perfil e Contexto</h3>
+<table class="info-table">
+  <tr><td>Empresa</td><td>33 lojas, 12 marcas (inclui Ford). Múltiplos estados.</td></tr>
+  <tr><td>Dor principal</td><td>Sérgio gere 45 contas sozinho. Google 100% Search (sem Display/YouTube/TikTok). Sem visibilidade de conversão offline.</td></tr>
+  <tr><td>Escopo NitroAds</td><td>Google, TikTok, Bing, Spotify — Meta fica com time interno do grupo.</td></tr>
+  <tr><td>Proposta enviada</td><td><strong>Consultoria 90d:</strong> R$6.000/mês (3×) incluso &nbsp;|&nbsp; <strong>Operacionalização:</strong> Setup R$7.000 + R$2.900+R$70/carro</td></tr>
+  <tr><td>Próxima ação</td><td>Rodrigo Fidelis: mapear quem é o decisor real (Léo é analista de mídia — não decide). Reenviar proposta ajustada sem Meta exigindo inclusão do decisor na próxima conversa.</td></tr>
+</table>
+
+<!-- CARMAIS -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Carmais</div><div class="resp">Resp.: Clessia Lima</div></div>
+    <div class="badge badge-a">Em Aberto</div>
+    <div class="sb"><div class="big">~4-6</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$42k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">🔴 PERCEPÇÃO DO LEAD: </span>Sem posição — sem retorno há 4 semanas. Risco de perda silenciosa.</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--brand)">PLANO: </span>TURBO 4-6 PDVs</div>
+  </div>
+</div>
+<h3 class="teal">Perfil e Contexto</h3>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Concessionário Honda e Nissan. House interna + agências externas por marca.</td></tr>
+  <tr><td>Honda</td><td>R$27.186/mês | 1.096 leads/mês | 10 vendas (0,91%) | CPA: R$2.719</td></tr>
+  <tr><td>Nissan</td><td>R$14.785/mês | 471 leads/mês | 4 vendas (0,85%) | CPA: R$3.696</td></tr>
+  <tr><td>Proposta enviada</td><td><strong>A – Com Criativos:</strong> Setup R$7.000 + R$7.000/mês + R$100/venda (▼ -45% setup / -17% MRR vs tabela)<br><strong>B – Sem Criativos:</strong> Setup R$7.000 + R$4.000/mês + R$100/venda (▼ -45% / -53% vs tabela)</td></tr>
+  <tr><td>Próxima ação</td><td><strong>Clessia Lima: follow-up IMEDIATO esta semana.</strong> 4 semanas sem retorno é sinal crítico.</td></tr>
+</table>
+
+<!-- TAKAI -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Takai</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-a">Em Aberto</div>
+    <div class="sb"><div class="big">1</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">N/D</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--orange)">PERCEPÇÃO DO LEAD: </span>Decisor ausente — Mike é analista de mídia, sem poder de aprovação.</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--brand)">PLANO: </span>PRO ou TURBO 1-3 (a definir)</div>
+  </div>
+</div>
+<h3 class="teal">Perfil e Contexto</h3>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Honda Takai — 1 PDV Honda. Múltiplos canais. Perfil orientado a dados.</td></tr>
+  <tr><td>Dor principal</td><td>Leads vão via WhatsApp — atribuição de vendas ao canal é impossível. Gestão "no escuro".</td></tr>
+  <tr><td>Próxima ação</td><td>Verificar mapeamento de CRM de Mike Martins (atrasado desde 20/06). Exigir inclusão do decisor real na próxima reunião — Mike é analista de mídia e não tem poder de aprovação.</td></tr>
+</table>
+
+<div class="pb"></div>
+
+<!-- 5. PERDAS — CASO A CASO -->
+<div class="sec-hdr"><span class="num">5.</span><span class="ttl">Leads Perdidos — NitroAds (caso a caso)</span></div>
+
+<!-- HONDA HIT -->
+<div class="lead-card">
+  <div class="top">
+    <div class="nb"><div class="name">Honda Hit</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">N/D</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">—</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Sem FIT — agência 100% interna, sem espaço estrutural para terceiros</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Sem FIT de produto</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>H House Marketing — Honda, Toyota, Lexus, Harley Davidson. 100% internalizado.</td></tr>
+  <tr><td>Diagnóstico</td><td>Equipe própria completa para tráfego, eventos, sites e vídeos. Não há espaço para agência de tráfego externa.</td></tr>
+  <tr><td>Oportunidade</td><td>Daniel demonstrou interesse em AutoForce 2.0 — reclassificar para pipeline correto.</td></tr>
+  <tr><td>Aprendizado</td><td>Pergunta de qualificação pré-demo: <em>"Vocês usam agência externa de tráfego hoje?"</em> — teria evitado 1h de reunião.</td></tr>
+</table>
+
+<!-- GRUPO PRIME -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Prime</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">26</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$60k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Sem FIT — time interno cobre toda a operação, expansão não é urgente</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Sem FIT de produto</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>21 concessionárias + 5 revendas (26 unidades). Giselle opera Meta e Google para todas.</td></tr>
+  <tr><td>Proposta vs Tabela</td><td>R$12.000/90d de consultoria vs tabela MAX: Setup R$42.841 | MRR R$28.561 <strong>(▼ -86% no MRR)</strong> — diferença pode ter reforçado percepção de baixo valor</td></tr>
+  <tr><td>Reabordagem</td><td>Q3 com foco em TikTok — José Carlos citou como prioridade. Mostrar concorrentes já ativos neste canal.</td></tr>
+</table>
+
+<!-- GRUPO VEGA -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo VEGA</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">12+2</div><div class="lbl">operações</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$70-80k</div><div class="lbl">Invest total</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Preço alto — concorrente (Syonet) entregou o mesmo por 71% menos</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Fechou com concorrente</div>
+  </div>
+</div>
+<h3 class="accent">⚠️ Inteligência Competitiva — Informação de Ligação com Paulo Mutran</h3>
+<div class="vs-box">
+  <div class="side ls">
+    <div class="vt">Syonet — Contratado</div>
+    <div class="vv">R$ 1.750/op.</div>
+    <div class="vs">× 2 operações (MG + Denza)</div>
+    <div class="vtot">TOTAL: R$ 3.500/mês</div>
+  </div>
+  <div class="side rs">
+    <div class="vt">NitroAds — Nossa Proposta</div>
+    <div class="vv">R$ 6.000/mês</div>
+    <div class="vs">MG + Denza incluídas</div>
+    <div class="vtot">Setup: R$ 7.000 (único)</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>12 lojas em PA, AM, AP + 5-6 em abertura. ~20.000 leads/mês. Já usa Darwin IA para SDR.</td></tr>
+  <tr><td>Por que perdeu</td><td>Syonet já é o CRM de Paulo — zero fricção de integração. Preço 71% menor sem percepção de diferencial técnico superior.</td></tr>
+  <tr><td>Intel p/ pricing</td><td>Syonet cobra R$1.750/operação para grupos regionais com CRM próprio. Para este perfil, avaliar tier de entrada R$3.500-4.000/mês sem setup.</td></tr>
+  <tr><td>Reabordagem</td><td>6 meses — Paulo recusou pelo PREÇO, não pelo produto. Oportunidade real com proposta revisada.</td></tr>
+</table>
+
+<!-- RENAULT VIVANT -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Renault Vivant</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">1</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">~R$6k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Decisor não participou — não formou opinião sobre o produto</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Momento inoportuno</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>1 concessionária Renault. Conversão de 6% (acima da média). Usa agência externa — insatisfeito com qualidade de leads.</td></tr>
+  <tr><td>Proposta vs Tabela</td><td>MRR R$2.800 vs tabela PRO 1-3: R$2.500 <strong>(▲ +12%)</strong> — proposta competitiva, sem necessidade de desconto</td></tr>
+  <tr><td>Reabordagem</td><td>Q3 — exigir Diego ou Bruno (diretores) na 1ª reunião. Argumento: "6% de conversão pode ir a 8-10% com rastreamento correto".</td></tr>
+</table>
+
+<!-- TROPICAL FIAT -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Tropical Veículos Fiat</div><div class="resp">Resp.: Iago Fonseca / Rodrigo Fidelis</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">1</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">~R$8k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Gostou do produto, mas está presa contratualmente com Accenture (DDM Fiat)</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Restrição contratual</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>1 PDV Fiat. Participantes: Milena Menezes (Marketing) + Guilherme (Coordenação). Insatisfeitos com a Accenture (agência DDM homologada).</td></tr>
+  <tr><td>Investimento atual</td><td>R$4.700-5.000/mês Google + R$3.000/mês Meta = <strong>~R$8.000/mês total</strong></td></tr>
+  <tr><td>CPL atual vs NitroAds</td><td>CPL atual ~<strong>R$50</strong> (maio: R$8.035 investidos, 162 leads). NitroAds opera com média de <strong>R$22-24</strong> — 2× mais caro que a nossa base.</td></tr>
+  <tr><td>Dor explícita</td><td>Leads frios (interesse em seminovos / sem renda). Accenture não atende demanda de regionalização. Concorrente "Morana" (outro estado) invade o território digital com preços agressivos — Accenture e montadora não resolvem.</td></tr>
+  <tr><td>Bloqueio</td><td>Homologação DDM Fiat — trocar a Accenture pode implicar perda de benefícios da montadora. Milena não pode rescindir nem contratar agência paralela no momento.</td></tr>
+  <tr><td>Entrada imediata</td><td><strong>TikTok e Bing NÃO são cobertos pela homologação DDM</strong> — NitroAds pode entrar nesses canais agora, sem conflito com a Accenture.</td></tr>
+  <tr><td>Próxima ação</td><td>Perguntar a Milena o vencimento do contrato Accenture → follow-up 60 dias antes. Proposta TikTok/Bing como porta de entrada sem atrito contratual (prazo alvo: 07/07).</td></tr>
+</table>
+
+<!-- NATAL AUTOSHOPPING -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Natal Autoshopping</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">40+</div><div class="lbl">lojas</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$2-12k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Já tomou decisão com outra agência antes de nos conhecer</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Timing — já contratou</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Grupo Potiguar — 20 CNPJs, 40+ lojas físicas. Maior grupo do pipeline por porte.</td></tr>
+  <tr><td>Situação</td><td>Cristiane Azevedo contratou a De Atlas antes da nossa reunião. Período de lua de mel (6-12 meses).</td></tr>
+  <tr><td>Próxima ação</td><td>Acompanhar ativação do Autopilot (canal WhatsApp pendente) — manter relacionamento pelo produto ativo. Reabordar NitroAds no vencimento do contrato Da Atlas.</td></tr>
+</table>
+
+<!-- GRUPO SORANA -->
+<div class="lead-card" style="margin-top:24px">
+  <div class="top">
+    <div class="nb"><div class="name">Grupo Sorana</div><div class="resp">Resp.: Aline Dantas</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">Upsell</div><div class="lbl">Funil</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">21/05</div><div class="lbl">Data</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Tinham contratado recentemente um fornecedor e estavam satisfeitos</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Timing — já contratou</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Funil</td><td>Upsell — cliente existente da base NitroAds.</td></tr>
+  <tr><td>Causa raiz</td><td>Cliente havia acabado de contratar outro fornecedor e estava satisfeito com o serviço. Sem insatisfação com a solução atual e sem janela para considerar proposta. O timing foi desfavorável — a decisão de compra já havia sido tomada antes do contato.</td></tr>
+  <tr><td>Reabordagem</td><td>Aguardar 6-9 meses. Abordar próximo ao vencimento do contrato atual com dados de performance de clientes similares. Argumento de entrada: "Você está satisfeito agora — e daqui a 6 meses?"</td></tr>
+</table>
+
+<div class="pb"></div>
+
+<!-- 6. DEMAIS PERDAS -->
+<div class="sec-hdr"><span class="num">6.</span><span class="ttl">Demais Perdas — NitroAds</span></div>
+
+<!-- DUVEL IVECO -->
+<h3 class="accent">6.1 Duvel Iveco — Com Transcrição (16/04/2026)</h3>
+<div class="lead-card">
+  <div class="top">
+    <div class="nb"><div class="name">Duvel Iveco</div><div class="resp">Resp.: Rebeca Nogueira</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">1</div><div class="lbl">PDVs</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$5k</div><div class="lbl">Invest Meta/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Gostou da proposta, mas postergou — sem urgência interna para mudar agora</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Estratégia Futura</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Concessionária Iveco (pesados + leves), foco em caminhões. Maranhão (São Luís + Imperatriz). Decisora: Carmem Goulart (dona/comercial).</td></tr>
+  <tr><td>Dor principal</td><td>Agência atual sem expertise em pesados. Apenas 4 criativos rodando. CPL chegando a <strong>R$68</strong>. Conteúdo "control C, control V". Gestão de leads em planilha Google (arcaica).</td></tr>
+  <tr><td>Canais de interesse</td><td>YouTube e TikTok para atingir o motorista (caminhoneiro). Google Ads testado com R$1.000 iniciais. Instagram para empresas/frotistas. Hoje: 100% Meta (R$5.000/mês).</td></tr>
+  <tr><td>Proposta NitroAds</td><td>Modelo fixo baixo + variável por nota faturada (MRR registrado: R$2.150). Carmem receptiva ao modelo de performance — "parceiro comercial".</td></tr>
+  <tr><td>Interesse adicional</td><td>CRM AutoForce (Rebeca apresentou). Carmem confirmou interesse para substituir planilha Google. Integração e-commerce de peças (Rodrigo Fidelis foi avaliar com time de produto).</td></tr>
+  <tr><td>Por que não fechou</td><td>Sem experiência prévia da NitroAds em segmento de pesados/caminhões — gerou insegurança. Decisão postergada para avaliar internamente.</td></tr>
+  <tr><td>Reabordagem</td><td>Q4/2026 — Carmem saiu receptiva ao modelo de performance. Argumento: "Seu CPL de R$68 pode ir a R$22-30 com mais criativos e YouTube."</td></tr>
+</table>
+<div class="alert alert-i">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">MRR R$2.150 — Proposta dentro da tabela PRO. Diferencial competitivo: modelo variável por nota faturada (não por lead).</div>
+    <ul>
+      <li>Carmem é a decisora e gostou da abordagem. Ponto fraco: NitroAds sem case em pesados na época. Resolver isso antes da reabordagem.</li>
+      <li>CRM AutoForce é gancho adicional — abrir conversa pelo CRM pode ser mais fácil que reabrir NitroAds.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- AMAUTO KIA -->
+<h3 class="accent" style="margin-top:24px">6.2 Amauto Kia — Com Transcrição (14/05 e 18/05/2026)</h3>
+<div class="lead-card">
+  <div class="top">
+    <div class="nb"><div class="name">Amauto Kia</div><div class="resp">Resp.: Darlan Barros / Rodrigo Fidelis</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">2</div><div class="lbl">Unidades</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$2-3k</div><div class="lbl">Invest/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Reunião ótima com Chico da Costa (gerente) — muito aberto e receptivo. Travou na aprovação da diretoria (Ricardo, Ader, Anderson).</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Decisor ausente</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Concessionária Kia. 2 unidades: Belém/PA (shopping + via de serviço). Marca ficou 2 anos ausente do mercado local.</td></tr>
+  <tr><td>Interlocutor</td><td>Chico da Costa (gerente) — muito aberto e receptivo nas 2 reuniões. Precisou levar a proposta à diretoria (Ricardo, Ader e Anderson), que não deu retorno.</td></tr>
+  <tr><td>Dor principal</td><td>Ponto de equilíbrio 15 carros/mês — março atingiu 10, abril/maio abaixo. 65 leads mas negociações esfriando. DDD 96 (Macapá) nos anúncios gera desconfiança em Belém. Criativos com baixa atratividade (4 peças/mês).</td></tr>
+  <tr><td>Proposta apresentada</td><td>Pacote completo: Setup R$6.900 (3×) + R$4.900/mês + R$150/venda via leads. Inclui: 30 criativos/mês, CRM mobile, IA para primeiro contato, Academy (plataforma de treino de vendas). Site em 10 dias, CRM em 45-60 dias.</td></tr>
+  <tr><td>Canais propostos</td><td>Diversificação: YouTube (vídeos de modelo/pesquisa), Bing (baixa concorrência local), Meta + Google. Tráfego direto para WhatsApp (teste A/B). DDD local para eliminar atrito.</td></tr>
+  <tr><td>Por que não fechou</td><td>Chico da Costa (gerente) foi uma ótima reunião — muito receptivo e engajado. Porém levou a proposta à diretoria (Ricardo, Ader, Anderson) e a aprovação não saiu. Decisão travada internamente.</td></tr>
+  <tr><td>Reabordagem</td><td>Abordar diretamente Ricardo ou Ader (diretoria), não pelo Chico. Chico é um aliado interno — pode ser ativado para facilitar o acesso ao decisor. Argumento: CPL alto com apenas 4 criativos e DDD 96 gerando desconfiança.</td></tr>
+</table>
+<div class="alert alert-i">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">Padrão recorrente: decisor ausente nas reuniões (Andreta, Takai, Vivant, Amauto)</div>
+    <ul><li>Todas as quatro reuniões com interlocutores sem poder de decisão. Processo de qualificação pré-reunião deve mapear se o decisor vai participar.</li></ul>
+  </div>
+</div>
+
+<!-- CLASSIC MULTIMARCAS -->
+<h3 class="accent" style="margin-top:24px">6.3 Classic Multimarcas — Com Transcrição (07/04/2026)</h3>
+<div class="lead-card">
+  <div class="top">
+    <div class="nb"><div class="name">Classic Multimarcas</div><div class="resp">Resp.: Darlan Barros</div></div>
+    <div class="badge badge-p">Perdido</div>
+    <div class="sb"><div class="big">1</div><div class="lbl">PDV</div></div>
+    <div class="sb"><div class="big" style="font-size:13px">R$11-12k</div><div class="lbl">Marketing/mês</div></div>
+  </div>
+  <div class="bottom">
+    <div class="bl"><span class="lbl-bold" style="color:var(--accent)">PERCEPÇÃO DO LEAD: </span>Receptivo — reconheceu o problema mas postergou sem urgência para mudar</div>
+    <div class="br"><span class="lbl-bold" style="color:var(--accent)">PERDA: </span>Baixa urgência / Estratégia futura</div>
+  </div>
+</div>
+<table class="info-table">
+  <tr><td>Empresa</td><td>Multimarcas em Londrina/PR. ~20 carros em estoque. Decisor: Mauro Vecchiatti (dono).</td></tr>
+  <tr><td>Investimento atual</td><td>R$11.000-12.000/mês total: Meta + Google Ads (R$2.000-3.000) + gestora de tráfego (R$500) + vídeos/criativos (R$2.000) + portais</td></tr>
+  <tr><td>Dor identificada</td><td>Campanhas Meta com objetivo de engajamento (errado para leads). Google focado em brand terms — sem campanhas por categoria. Gestora sem orientação estratégica. Mauro queria validação externa e neutra do trabalho.</td></tr>
+  <tr><td>Proposta NitroAds</td><td>MRR R$2.800 — duas opções: gestão completa de tráfego ou consultoria estratégica. Mauro pediu a proposta e confirmou que aguardaria análise.</td></tr>
+  <tr><td>Por que não fechou</td><td>Gestora atual a R$500/mês entrega o básico — custo-benefício percebido não justificou troca por R$2.800. Sem pressão interna para mudar. CRM: "momento inoportuno".</td></tr>
+  <tr><td>Reabordagem</td><td>Mostrar resultado concreto: "Sua gestora a R$500 não segmenta por produto — você perde leads de SUV pagando por quem busca sedan." Proposta de consultoria pontual como porta de entrada de menor risco.</td></tr>
+</table>
+<div class="alert alert-i">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">MRR R$2.800 — Lead quente, saiu receptivo. Barreira é custo relativo, não rejeição ao produto.</div>
+    <ul>
+      <li>Mauro expressou gratidão e se manteve acessível para follow-up. Proposta de consultoria (menor custo de entrada) pode ser mais eficaz que gestão completa na reabordagem.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- DEMAIS — sem reunião confirmada -->
+<h3 class="accent" style="margin-top:24px">6.4 Demais Perdas — Não houve reunião (9 leads — confirmado pelo time)</h3>
+<p style="font-size:12.5px;color:#555;margin-bottom:8px">Os leads abaixo foram perdidos sem que uma reunião de descoberta tenha sido realizada — confirmado pelo time comercial. Os motivos registrados no CRM refletem apenas a percepção do SDR, sem validação da dor real do cliente.</p>
+<table>
+  <tr><th>Lead</th><th>Funil</th><th>Motivo CRM</th><th>MRR</th><th>Data</th><th>Responsável</th></tr>
+  <tr><td>Grupo Dijon</td><td>Upsell</td><td>Cancelamento</td><td>R$2.500</td><td>09/04</td><td>Angelina</td></tr>
+  <tr><td>Motomol Honda</td><td>Novo Cliente</td><td>Desistência</td><td>R$3.497</td><td>01/06</td><td>Darlan Barros</td></tr>
+  <tr><td>Redenção Geely</td><td>Upsell</td><td>Estratégia Futura</td><td>—</td><td>16/06</td><td>Aline Dantas</td></tr>
+  <tr><td><strong>Grupo Mevos</strong></td><td>Novo Cliente</td><td>Fechou c/ concorrente</td><td><strong>R$8.450</strong></td><td>01/04</td><td>Pedro Paiva</td></tr>
+  <tr><td>JPN Hyundai</td><td>Novo Cliente</td><td>Não possui interesse</td><td>—</td><td>26/05</td><td>Darlan Barros</td></tr>
+  <tr><td>NR Auto</td><td>Novo Cliente</td><td>Estratégia Futura</td><td>—</td><td>23/04</td><td>Samuel Idalino</td></tr>
+  <tr><td>Destaque</td><td>Upsell</td><td>Momento inoportuno</td><td>—</td><td>16/06</td><td>Aline Dantas</td></tr>
+  <tr><td>Tropical Motos</td><td>Upsell</td><td>Satisfeito c/ sistema atual</td><td>—</td><td>06/04</td><td>Rebeca</td></tr>
+  <tr><td>Soma Fiat</td><td>Novo Cliente</td><td>Lead inválido</td><td>—</td><td>18/05</td><td>Pedro Paiva</td></tr>
+</table>
+<div class="alert alert-w">
+  <div class="bar"></div>
+  <div class="body">
+    <div class="title">Grupo Mevos — R$8.450 MRR (maior perda sem reunião do período)</div>
+    <ul><li>Fechou com concorrente sem passar por reunião com a NitroAds. Sem registro de qual fornecedor — investigar para calibrar posicionamento competitivo.</li></ul>
+  </div>
+</div>
+
+<div class="pb"></div>
+
+<!-- 7. AÇÕES -->
+<div class="sec-hdr"><span class="num">7.</span><span class="ttl">Top 5 Ações desta Semana</span></div>
+<div class="kpi-row" style="margin-bottom:16px">
+  <div class="kpi"><span class="val">3</span><span class="lbl">Reuniões Jun/26</span></div>
+  <div class="kpi"><span class="val">5</span><span class="lbl">Propostas Enviadas</span></div>
+  <div class="kpi"><span class="val">R$11.798</span><span class="lbl">MRR em Propostas</span></div>
+  <div class="kpi"><span class="val">12,1%</span><span class="lbl">Meta MRR Atingida</span></div>
+</div>
+<table>
+  <tr><th>#</th><th>Prioridade</th><th>Ação</th><th>Resp.</th><th>Prazo</th></tr>
+  <tr><td>1</td><td style="color:var(--accent);font-weight:700">🔴 HOJE</td><td>Follow-up Grupo Ottima — prazo do Ricardo é sexta 26/06</td><td>Aline Dantas</td><td>26/06</td></tr>
+  <tr><td>2</td><td style="color:var(--accent);font-weight:700">🔴 HOJE</td><td>Follow-up Grupo Carmais — 4 semanas sem retorno</td><td>Clessia Lima</td><td>Hoje</td></tr>
+  <tr><td>3</td><td style="color:var(--orange);font-weight:700">🟡 QUARTA</td><td>Verificar mapeamento CRM de Mike Martins (Takai) — atrasado desde 20/06</td><td>Aline Dantas</td><td>25/06</td></tr>
+  <tr><td>4</td><td style="color:var(--orange);font-weight:700">🟡 QUINTA</td><td>Reenviar proposta Andreta sem Meta, com prazo de resposta</td><td>R. Fidelis</td><td>26/06</td></tr>
+  <tr><td>5</td><td style="color:var(--green);font-weight:700">🟢 2 SEMANAS</td><td>Tropical Fiat (Milena): proposta TikTok/Bing separada da Accenture</td><td>Aline Dantas</td><td>07/07</td></tr>
+</table>
+
+<p style="color:#888;font-size:11px;margin-top:28px;border-top:1px solid #eee;padding-top:10px">
+  NitroAds v6 &nbsp;|&nbsp; 23/06/2026 &nbsp;|&nbsp; Produto: NitroAds (tráfego pago) &nbsp;|&nbsp; Confidencial — AutoForce Interno
+</p>
+</div>
+</body>
+</html>
